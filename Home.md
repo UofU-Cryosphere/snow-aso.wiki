@@ -1,2 +1,2 @@
 ## Command line cheatsheet
-[GDAL and PDAL](gdal_pdal_cheatsheet)
+[GDAL and PDAL](wiki/GDAL-and-PDAL-cheatsheet)
