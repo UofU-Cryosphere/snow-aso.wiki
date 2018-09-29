@@ -1,3 +1,5 @@
+# Rasters
+
 ## Get shapefile from raster image
 `gdaltindex BOUNDARIES.shp INPUT_RASTER.tif`
 
@@ -10,9 +12,6 @@
 ## Convert kmz to shapefile
 `ogr2ogr -f KML OUTPUT.shp INPUT.kml`
 
-## Get boundary from lidar point cloud
-`pdal info --boundary POINTCLOUD.laz`
-
 ## Warp
 `gdalwarp INPUT_RASTER.tif OUTFILE.tif -t_srs "+proj=utm +zone=13 +datum=WGS84 +units=m +no_defs +ellps=WGS84 +towgs84=0,0,0"`
 
@@ -24,3 +23,16 @@ Have the corresponding .hdr in same folder with identical name
 
 ## Compress Tiff file
 `gdal_translate -co COMPRESS=LZW -co TILED=YES -co BIGTIFF=IF_SAFER input_raster.tif OUTFILE.tif`
+
+# Point Clouds
+
+## Get boundary from lidar point cloud
+`pdal info --boundary POINTCLOUD.laz`
+
+# Shapefiles
+
+## Get Summary for all layers of a shapefile
+`ogrinfo -al -ro -so SHAPEFILE.shp`
+
+## Transform shapefile
+`ogr2ogr -t_srs EPSG:32611 OUTPUT_FILE.shp INPUT_SHAPE.shp`
