@@ -19,7 +19,8 @@
 
 ## Convert ENVI file to GeoTiff
 Have the corresponding .hdr in same folder with identical name
-`gddal_translate -of GTiff INFILE OUTFILE.tif`
+
+`gdal_translate -of GTiff INFILE OUTFILE.tif`
 
 ## Compress Tiff file
 `gdal_translate -co COMPRESS=LZW -co TILED=YES -co BIGTIFF=IF_SAFER input_raster.tif OUTFILE.tif`
