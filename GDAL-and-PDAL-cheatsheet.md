@@ -4,7 +4,7 @@
 `gdaltindex BOUNDARIES.shp INPUT_RASTER.tif`
 
 ## Cut raster to shapefile
-`gdalwarp -cutline INPUT.shp -crop_to_cutline -dstalpha INPUT.tif OUTPUT.tif`
+`gdalwarp -cutline INPUT.shp -crop_to_cutline -co UNIFIED_SRC_NODATA=YES INPUT.tif OUTPUT.tif`
 
 ## Get a GeoJSON from a shapefile
 `ogr2ogr -f "GeoJSON" OUTPUT.json INPUT.shp`
