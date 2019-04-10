@@ -25,6 +25,12 @@ Have the corresponding .hdr in same folder with identical name
 ## Compress Tiff file
 `gdal_translate -co COMPRESS=LZW -co TILED=YES -co BIGTIFF=IF_SAFER input_raster.tif OUTFILE.tif`
 
+### Create RGB image from tiff files
+```bash
+gdalbuildvrt -separate source_rgb.vrt red.tif green.tif blue.tif
+gdal_translate -co PHOTOMETRIC=rgb -colorinterp red,green,blue source_rgb.vrt output.tif
+```
+
 # Point Clouds
 
 ## Get boundary from lidar point cloud
