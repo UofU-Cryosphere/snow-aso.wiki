@@ -26,9 +26,10 @@ Have the corresponding .hdr in same folder with identical name
 `gdal_translate -co COMPRESS=LZW -co TILED=YES -co BIGTIFF=IF_SAFER input_raster.tif OUTFILE.tif`
 
 ### Create RGB image from tiff files
+Tif images need a `UInt16` data type to be recognized by PIL (Python) as valid TIF image.
 ```bash
 gdalbuildvrt -separate source_rgb.vrt red.tif green.tif blue.tif
-gdal_translate -co PHOTOMETRIC=rgb -colorinterp red,green,blue source_rgb.vrt output.tif
+gdal_translate -ot UInt16 -co PHOTOMETRIC=rgb -colorinterp red,green,blue source_rgb.vrt output.tif
 ```
 
 # Point Clouds
